@@ -9,9 +9,11 @@ test('Поиск из шапки сохраняет запрос и сообща
   const search = new SearchPage(page);
   await home.open();
   await home.search(missingQuery);
-  await expect(page).toHaveURL(url => url.pathname === '/search/' && url.searchParams.get('q') === missingQuery);
   await expect(search.query).toHaveValue(missingQuery);
   await expect(search.results).toContainText('По вашему запросу ничего не найдено');
+  const url = new URL(page.url());
+  expect(url.pathname).toBe('/search/');
+  expect(url.searchParams.get('q')).toBe(missingQuery);
 });
 
 test('После очистки поискового поля предыдущая выдача исчезает', async ({ page }) => {

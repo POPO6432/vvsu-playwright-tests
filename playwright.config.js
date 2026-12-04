@@ -11,6 +11,7 @@ module.exports = defineConfig({
     baseURL: 'https://www.vvsu.ru',
     locale: 'ru-RU',
     screenshot: 'only-on-failure',
+    trace: 'on',
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
 });

@@ -3,15 +3,7 @@ const { HomePage } = require('../pages/HomePage');
 const { ContentPage } = require('../pages/ContentPage');
 const { NewsPage } = require('../pages/NewsPage');
 
-const sections = [
-  { name: 'Поступление', href: '/admission/', heading: 'Поступление' },
-  { name: 'Наука', href: '/scientific/', heading: 'Наука и инновации' },
-  { name: 'Сотрудничество', href: '/international_cooperation/' },
-  { name: 'ДПО', href: 'https://dpo.vvsu.ru/' },
-  { name: 'Молодёжь ВВГУ', href: '/mc/' },
-  { name: 'Об университете', href: '/about/' },
-  { name: 'Обучение', href: '/education/' },
-];
+const { sections } = require('../data/menu-sections');
 
 test('Главное меню содержит ссылки на семь ожидаемых разделов', async ({ page }) => {
   const home = new HomePage(page);
